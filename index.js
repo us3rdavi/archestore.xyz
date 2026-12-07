@@ -21,24 +21,24 @@ process.on('SIGINT',  gracefulShutdown);
 
 (async () => {
     // 1. Conectar MongoDB e carregar todos os dados na memória ANTES de qualquer require que use banco
-    const { initDatabase } = require('./Database');
+    const { initDatabase } = require('./database');
     await initDatabase();
 
     // Garantir que o owner sempre tenha permissão no banco
-    const { addPermission } = require('./Functions/PermissionsCache');
+    const { addPermission } = require('./features/PermissionsCache');
     const _cfg = require('./config.json');
     const ownerId = process.env.OWNER_ID || _cfg.owner;
     if (ownerId) addPermission(ownerId);
 
     // 2. Agora é seguro carregar tudo
     const { GatewayIntentBits, Client, Collection } = require("discord.js");
-    const { AtivarIntents } = require("./Functions/StartIntents");
-    const { configuracao, carrinhos } = require("./Database");
-    const { releaseClosedThreadAccess } = require('./Functions/ThreadPermissions');
-    const { handleDeletedMessage, handleUpdatedMessage } = require('./Functions/MsgsLogs');
-    const { handleVoiceStateUpdate } = require('./Functions/VoiceLogs');
-    const { handleProfileUpdate } = require('./Functions/ProfileLog');
-    const { agendarRepostagem } = require('./Functions/repostagem');
+    const { AtivarIntents } = require("./features/StartIntents");
+    const { configuracao, carrinhos } = require("./database");
+    const { releaseClosedThreadAccess } = require('./features/ThreadPermissions');
+    const { handleDeletedMessage, handleUpdatedMessage } = require('./features/MsgsLogs');
+    const { handleVoiceStateUpdate } = require('./features/VoiceLogs');
+    const { handleProfileUpdate } = require('./features/ProfileLog');
+    const { agendarRepostagem } = require('./features/repostagem');
     const _nodeFetch = require('node-fetch');
     const fetch = _nodeFetch.default || _nodeFetch;
     const schedule = require('node-schedule');
@@ -46,9 +46,9 @@ process.on('SIGINT',  gracefulShutdown);
     const path = require('path');
     const config = require("./config.json");
 
-    const { sendMessage } = require('./Functions/MsgAutomatics');
+    const { sendMessage } = require('./features/MsgAutomatics');
 
-    const estatisticasKingInstance = require("./Functions/VariaveisEstatisticas");
+    const estatisticasKingInstance = require("./features/VariaveisEstatisticas");
     const EstatisticasKing = new estatisticasKingInstance();
     module.exports.EstatisticasKing = EstatisticasKing;
 
@@ -72,8 +72,8 @@ process.on('SIGINT',  gracefulShutdown);
     module.exports.client = client;
     _discordClient = client;
 
-    const events = require('./Handler/events');
-    const slash = require('./Handler/slash');
+    const events = require('./loaders/events');
+    const slash = require('./loaders/slash');
 
     slash.run(client);
     events.run(client);
@@ -82,7 +82,7 @@ process.on('SIGINT',  gracefulShutdown);
     client.once('ready', async () => {
         console.log(`Bot ${client.user.tag} está online!`);
         agendarRepostagem(client);
-        const { repairOpenThreadAccess } = require('./Functions/ThreadPermissions');
+        const { repairOpenThreadAccess } = require('./features/ThreadPermissions');
         repairOpenThreadAccess(client).catch((error) => {
             console.warn('[ThreadPermissions] Falha ao restaurar acesso em tópicos existentes:', error.message);
         });

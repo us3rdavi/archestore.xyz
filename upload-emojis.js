@@ -6,8 +6,8 @@ const API_BASE = "https://discord.com/api/v10";
 const CONFIG = require("./config.json");
 const APPLICATION_ID = CONFIG.CLIENT_ID || CONFIG.botid;
 const SOURCE_DIR = process.env.ICONPACK_DIR || path.join(__dirname, "iconpack");
-const EMOJIS_JSON = path.join(__dirname, "Database/emojis.json");
-const IMPORT_MANIFEST = path.join(__dirname, "Database/iconpack-import.json");
+const EMOJIS_JSON = path.join(__dirname, "database/emojis.json");
+const IMPORT_MANIFEST = path.join(__dirname, "database/iconpack-import.json");
 const DRY_RUN = process.argv.includes("--dry-run");
 
 // Confirmed by comparing the source pixels/animation frames with the images

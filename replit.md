@@ -24,11 +24,11 @@ The workflow **Start application** handles this automatically.
 ## Project structure
 - `index.js` — entry point, Discord client setup
 - `config.json` — bot ID, owner ID, expiration (tokens go in secrets, not here)
-- `Database/` — MongoDB + in-memory cache layer
-- `ComandosSlash/` — slash command definitions
-- `Eventos/` — event handlers (tickets, logs, config, etc.)
-- `Functions/` — shared utility functions
-- `Handler/` — slash command & event loader
+- `database/` — MongoDB + in-memory cache layer
+- `commands/` — slash command definitions
+- `events/` — event handlers (tickets, logs, config, etc.)
+- `features/` — shared utility functions
+- `loaders/` — slash command & event loader
 
 ## User preferences
 - Nunca use emojis Unicode neste projeto; use somente os ícones do bot.
